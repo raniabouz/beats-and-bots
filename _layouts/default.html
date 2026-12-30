@@ -212,9 +212,7 @@
   footer{ padding: 36px 0 52px; }
   footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
   footer .label{ color: var(--text-mute); }
-  .privacy{ width:100%; font-size:0.88rem; color: var(--text-mute); }
-  .privacy summary{ cursor:pointer; width:max-content; }
-  .privacy p{ margin:12px 0 0; max-width:70ch; line-height:1.6; }
+  footer .foot-privacy{ margin-left:auto; text-transform:none; letter-spacing:normal; font-weight:400; text-decoration:underline; }
   .stats-toggle{ font:inherit; font-weight:600; color: var(--navy); background:none; border:none; padding:0; text-decoration:underline; cursor:pointer; }
   .stats-status{ margin-left:8px; }
   .foot-links{ display:flex; gap:20px; list-style:none; margin:0; padding:0; }
@@ -338,18 +336,13 @@
   <img src="{{ '/assets/images/footer-cat.jpg' | relative_url }}" alt="A cat interrupting family law revision" class="footer-photo" style="object-fit:cover; border-radius:14px; display:block; margin-left:auto;">
 </div>
 
-    <div style="display:flex; align-items:center; gap:10px; padding-top:32px; margin-top:32px; border-top:1px solid var(--line); width:100%;">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding-top:32px; margin-top:32px; border-top:1px solid var(--line); width:100%;">
       <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener license">
         <img src="https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png" alt="Creative Commons BY-NC-SA 4.0" style="height:22px; width:auto; display:block;">
       </a>
       <span class="label" style="text-transform:none; letter-spacing:normal; font-weight:400;">Beats & Bots by Rania Bouzekraoui is licensed under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener license" style="text-decoration:underline;">CC BY-NC-SA 4.0</a> license.</span>
+      <a class="label foot-privacy" href="{{ '/privacy/' | relative_url }}">Privacy</a>
     </div>
-
-    <details class="privacy" id="privacy">
-      <summary>Privacy</summary>
-      <p>I use <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener">GoatCounter</a> to see how many people read this blog. It counts page views, along with the site you came from and your country, language, browser, operating system and screen width. It doesn't use cookies or store your IP address, and only I can see the figures.</p>
-      <p><button type="button" class="stats-toggle">Don't count my visits</button> <span class="stats-status" aria-live="polite"></span></p>
-    </details>
   </div>
 </footer>
 
@@ -384,6 +377,7 @@ document.querySelectorAll('.new-badge[data-date]').forEach(function(b){
     document.body.appendChild(s);
   }
   var btn = document.querySelector('.stats-toggle'), status = document.querySelector('.stats-status');
+  if (!btn) return;
   function show(){ btn.textContent = optedOut() ? 'Count my visits again' : "Don't count my visits"; }
   show();
   btn.addEventListener('click', function(){
