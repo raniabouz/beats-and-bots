@@ -212,6 +212,11 @@
   footer{ padding: 36px 0 52px; }
   footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
   footer .label{ color: var(--text-mute); }
+  .privacy{ width:100%; font-size:0.88rem; color: var(--text-mute); }
+  .privacy summary{ cursor:pointer; width:max-content; }
+  .privacy p{ margin:12px 0 0; max-width:70ch; line-height:1.6; }
+  .stats-toggle{ font:inherit; font-weight:600; color: var(--navy); background:none; border:none; padding:0; text-decoration:underline; cursor:pointer; }
+  .stats-status{ margin-left:8px; }
   .foot-links{ display:flex; gap:20px; list-style:none; margin:0; padding:0; }
   .foot-links a{ text-decoration:none; font-size:0.88rem; font-weight:500; display:flex; align-items:center; gap:6px; }
   .foot-links a:hover{ color: var(--rose); }
@@ -339,6 +344,12 @@
       </a>
       <span class="label" style="text-transform:none; letter-spacing:normal; font-weight:400;">Beats & Bots by Rania Bouzekraoui is licensed under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener license" style="text-decoration:underline;">CC BY-NC-SA 4.0</a> license.</span>
     </div>
+
+    <details class="privacy" id="privacy">
+      <summary>Privacy</summary>
+      <p>I use <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener">GoatCounter</a> to see how many people read this blog. It counts page views, along with the site you came from and your country, language, browser, operating system and screen width. It doesn't use cookies or store your IP address, and only I can see the figures.</p>
+      <p><button type="button" class="stats-toggle">Don't count my visits</button> <span class="stats-status" aria-live="polite"></span></p>
+    </details>
   </div>
 </footer>
 
@@ -359,6 +370,30 @@ document.querySelectorAll('.card-share, .share-post').forEach(function(btn){
 document.querySelectorAll('.new-badge[data-date]').forEach(function(b){
   if (Date.now() - new Date(b.dataset.date).getTime() > 14 * 864e5) b.remove();
 });
+</script>
+<script>
+/* Visitor stats (GoatCounter), with an opt-out saved in this browser */
+(function(){
+  var KEY = 'skipgc';
+  function optedOut(){ try { return localStorage.getItem(KEY) === 't'; } catch(e){ return false; } }
+  if (!optedOut()) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://raniabouzekraoui.goatcounter.com/count');
+    document.body.appendChild(s);
+  }
+  var btn = document.querySelector('.stats-toggle'), status = document.querySelector('.stats-status');
+  function show(){ btn.textContent = optedOut() ? 'Count my visits again' : "Don't count my visits"; }
+  show();
+  btn.addEventListener('click', function(){
+    var out = !optedOut();
+    try { if (out) localStorage.setItem(KEY, 't'); else localStorage.removeItem(KEY); }
+    catch(e){ status.textContent = "Sorry, your browser didn't let me save that."; return; }
+    show();
+    status.textContent = out ? "Done. Your visits won't be counted in this browser." : 'Done. Your visits will be counted from the next page.';
+  });
+})();
 </script>
 </body>
 </html>
