@@ -230,6 +230,13 @@
   @keyframes rise{ from{ opacity:0; transform:translateY(18px); } to{ opacity:1; transform:none; } }
   @keyframes drift{ from{ transform:scale(1.04) translate(0,0); } to{ transform:scale(1.12) translate(-2%,-1%); } }
 
+  /* larger hero text and tighter spacing on wide screens */
+  @media (min-width: 821px){
+    .hero{ padding: 56px 0 64px; }
+    .hero h1{ font-size: clamp(2.1rem, 4.5vw, 3.6rem); }
+    .hero p.sub{ font-size:1.2rem; max-width:none; }
+  }
+
   /* hero content arrives in sequence */
   .hero h1, .hero p.sub, .hero-cta, .hero-art{
     animation: rise .8s cubic-bezier(.2,.7,.2,1) both;
