@@ -1,0 +1,14 @@
+{% assign rn_words = include.post.content | strip_html | number_of_words %}
+{% assign rn_mins = rn_words | divided_by: 200 | at_least: 1 %}
+<article class="card">
+  <div class="card-thumb">
+    {% if include.post.thumbnail %}<img src="{{ include.post.thumbnail | relative_url }}" alt="" loading="lazy" style="object-position: 50% 20%;">{% endif %}
+  </div>
+  <div class="card-body">
+    <div class="card-meta">
+      {% if include.post.tag %}<span class="tag-pill {{ include.post.tag_color | default: 'c1' }}">{{ include.post.tag }}</span>{% endif %}
+    </div>
+    <h3><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a></h3>
+    <span class="card-foot">{{ include.post.date | date: "%-d %b %Y" }} · {{ rn_mins }} min read</span>
+  </div>
+</article>
