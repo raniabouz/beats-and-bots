@@ -77,9 +77,9 @@ title: Beats & Bots
       <img src="{{ '/assets/images/mylogo.png' | relative_url }}" alt="Beats and Bots logo" style="width:100%; height:auto; display:block;">
     </div>
     <div>
-    <h2>Written by a law and tech nerd with a music habit</h2>
-    <p>I'm Rania, a First Class LLB graduate (University of Sussex) specialising in IP, technology, and platform law. Before law, I spent years in music and documentary photography which is where the questions behind this blog started.</p>
-    <p>My research on generative AI and music ownership, funded through a Junior Research Associate project, was presented at the British Conference of Undergraduate Research 2025. I've since worked across ad policy and platform compliance during a placement year at TikTok, alongside experience at The Guardian and Hogan Lovells, and I write here to keep pulling on that thread.</p>
+    <h2>The person behind Beats &amp; Bots</h2>
+    <p>I'm Rania, a First Class LLB graduate (University of Sussex) specialising in IP, technology, and platform law. Before law, I spent years in music and documentary photography, which is where the questions behind this blog started.</p>
+    <p>My research on generative AI and music ownership, funded through a Junior Research Associate project, was presented at the British Conference of Undergraduate Research 2025. I've since worked across ad policy and platform compliance during a placement year at TikTok, alongside experience at The Guardian and Hogan Lovells, and I write here to keep exploring those questions.</p>
     </div>
   </div>
 </section>
